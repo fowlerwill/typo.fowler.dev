@@ -1,0 +1,15 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# infra artifacts
+infra/node_modules/
+infra/cdk.out/
+infra/dist/
+infra/cdk.context.json
+
+# misc
+.DS_Store
+*.local

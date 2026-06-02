@@ -1,0 +1,124 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────────────────── */
+body {
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ─── Typing text characters ─────────────────────────────────────────── */
+.char {
+  display: inline-block;
+  position: relative;
+  transition: color 0.08s ease;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Not yet reached */
+.char-pending {
+  color: #9ca3af; /* gray-400 */
+}
+
+/* Current cursor position */
+.char-current {
+  color: #1e1b4b;
+  background-color: #818cf8; /* indigo-400 */
+  border-radius: 3px;
+  animation: blink 1s step-end infinite;
+}
+
+/* Correctly typed */
+.char-correct {
+  color: #16a34a; /* green-600 */
+}
+
+/* Incorrectly typed (wrong key, stays here until correct) */
+.char-error {
+  color: #dc2626; /* red-600 */
+  background-color: #fee2e2; /* red-100 */
+  border-radius: 3px;
+  animation: shake 0.15s ease-in-out;
+}
+
+/* Space character — show a subtle underline when current */
+.char-current.char-space {
+  background-color: #818cf8;
+  border-radius: 3px;
+  min-width: 0.5ch;
+}
+
+.char-error.char-space {
+  background-color: #fee2e2;
+  min-width: 0.5ch;
+}
+
+/* ─── Animations ─────────────────────────────────────────────────────── */
+@keyframes blink {
+  0%, 100% { background-color: #818cf8; }
+  50%       { background-color: #a5b4fc; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25%       { transform: translateX(-3px); }
+  75%       { transform: translateX(3px); }
+}
+
+@keyframes pop-in {
+  0%   { transform: scale(0.8); opacity: 0; }
+  70%  { transform: scale(1.05); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes star-drop {
+  0%   { transform: translateY(-20px) scale(0.5); opacity: 0; }
+  60%  { transform: translateY(4px) scale(1.15); opacity: 1; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.star-anim-1 { animation: star-drop 0.4s ease forwards; }
+.star-anim-2 { animation: star-drop 0.4s 0.15s ease forwards; opacity: 0; }
+.star-anim-3 { animation: star-drop 0.4s 0.3s ease forwards; opacity: 0; }
+
+.result-card-anim {
+  animation: pop-in 0.35s ease forwards;
+}
+
+/* ─── Text display container ─────────────────────────────────────────── */
+#text-display {
+  line-height: 2.2;
+  word-spacing: 0.15em;
+  letter-spacing: 0.02em;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── Level badge glow ───────────────────────────────────────────────── */
+.level-badge {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: white;
+  border-radius: 1rem;
+  padding: 0.25rem 0.75rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+/* ─── Tier key hint pills ────────────────────────────────────────────── */
+.key-hint kbd {
+  display: inline-block;
+  background: #e2e8f0;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 600;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+  margin: 1px;
+}
+
+/* ─── Scrollbar (minimal) ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
